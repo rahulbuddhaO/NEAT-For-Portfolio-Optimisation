@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Replication code for: Neuroevolution for Portfolio Allocation: Do Correlation and Sentiment Inputs Add Value after Transaction Costs?"
+type: software
+authors:
+  - family-names: "Oblesh"
+    given-names: "Rahul"
+    affiliation: "School of Management, Swansea University"
+  - family-names: "Abedin"
+    given-names: "Mohammad"
+    affiliation: "School of Management, Swansea University"
+  - family-names: "Shabi"
+    given-names: "Sarosh"
+    affiliation: "School of Management, Swansea University"
+repository-code: "https://github.com/rahulbuddhaO/NEAT-For-Portfolio-Optimisation"
+license: MIT
+date-released: "2026-11-30"
+version: "1.0.0"
+keywords:
+  - portfolio optimisation
+  - neuroevolution
+  - NEAT
+  - evolutionary algorithms
+  - news sentiment
