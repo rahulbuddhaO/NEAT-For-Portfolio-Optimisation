@@ -1,8 +1,9 @@
-import numpy as np, pandas as pd, statsmodels.api as sm
-F="/mnt/user-data/uploads/Downloads/F-F_Research_Data_5_Factors_2x3_daily_CSV/F-F_Research_Data_5_Factors_2x3_daily.CSV"
+import os, numpy as np, pandas as pd, statsmodels.api as sm
+# paths: set FF5_CSV, DAILY_RETURNS and OUT_CSV in the environment, or edit the defaults below
+F=os.environ.get("FF5_CSV","F-F_Research_Data_5_Factors_2x3_daily.CSV")
 ff=pd.read_csv(F,skiprows=3,index_col=0); ff=ff[pd.to_numeric(ff.index,errors='coerce').notna()]
 ff.index=pd.to_datetime(ff.index.astype(str).str.strip(),format='%Y%m%d'); ff=ff.astype(float)/100
-raw=pd.read_csv('/mnt/user-data/uploads/neat_runs/daily_returns_by_draw.csv.gz',index_col=0,parse_dates=True)
+raw=pd.read_csv(os.environ.get("DAILY_RETURNS","daily_returns_by_draw.csv.gz"),index_col=0,parse_dates=True)
 S=sorted({c.split('|')[0] for c in raw.columns}); D=sorted({c.split('|')[1] for c in raw.columns})
 ens=pd.DataFrame({s: raw[[f'{s}|{d}' for d in D]].mean(axis=1) for s in S})
 df=ens.join(ff,how='inner'); print('days matched',len(df),'of',len(ens))
@@ -26,7 +27,7 @@ def bh(p):
     for k in range(n-1,-1,-1): i=o[k]; prev=min(prev,p[i]*n/(k+1)); r[i]=prev
     return r
 R['p_BH']=bh(R.p_two); R['p_Holm']=holm(R.p_two)
-R.sort_values('alpha_ann',ascending=False).to_csv('/tmp/claude-0/ff/ff5_all.csv')
+R.sort_values('alpha_ann',ascending=False).to_csv(os.environ.get("OUT_CSV","ff5_all.csv"))
 pd.set_option('display.width',200)
 print(R.sort_values('alpha_ann',ascending=False).round(3).head(20).to_string())
 print('benchmarks:\n',R.loc[['EqualWeight','Markowitz']].round(3).to_string())
